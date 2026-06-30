@@ -1,0 +1,694 @@
+[
+  {
+    "claim_id": "CLM-1001",
+    "decision": "Approve",
+    "claimed_amount": 8600.0,
+    "approved_amount": 8600.0,
+    "deducted_amount": 0.0,
+    "rejected_amount": 0.0,
+    "missing_documents": [],
+    "policy_references": [
+      "P1",
+      "P2",
+      "P3",
+      "P5",
+      "P6",
+      "P7"
+    ],
+    "reason_codes": [
+      "WITHIN_POLICY"
+    ],
+    "confidence": 0.92,
+    "explanation": "Claim is within policy and may be approved for INR 8600.00.",
+    "approver": "Manager",
+    "audit_trail": [
+      {
+        "tool": "policy_lookup",
+        "result": [
+          {
+            "policy_ref": "P1",
+            "title": "Eligible Business Travel",
+            "text": "P1 Eligible Business Travel\n\nEmployees may claim reasonable expenses for approved business travel. The business purpose, trip dates, destination, and attendee or client context must be included."
+          },
+          {
+            "policy_ref": "P2",
+            "title": "Receipts",
+            "text": "P2 Receipts\n\nReceipts are required for airfare, hotel, taxi or rideshare, meals above INR 500, and any individual expense above INR 1,000. A claim with missing required receipts must be routed to Manual Review unless the amount is below the receipt threshold."
+          },
+          {
+            "policy_ref": "P3",
+            "title": "Category Limits",
+            "text": "P3 Category Limits\n\nMeals are reimbursed up to INR 1,500 per day. Hotel is reimbursed up to INR 7,000 per night for domestic travel. Taxi or rideshare is reimbursed up to INR 2,000 per trip day. Airfare must be economy class unless pre-approved."
+          },
+          {
+            "policy_ref": "P5",
+            "title": "Duplicate Claims",
+            "text": "P5 Duplicate Claims\n\nDuplicate receipts or claims previously reimbursed must be rejected. Similar claims with overlapping dates, vendors, and amounts should be routed to Manual Review if the match is not exact."
+          },
+          {
+            "policy_ref": "P6",
+            "title": "Approval Matrix",
+            "text": "P6 Approval Matrix\n\nClaims up to INR 25,000 require manager approval. Claims above INR 25,000 and up to INR 75,000 require director approval. Claims above INR 75,000 require CFO approval and should be routed to Manual Review in this prototype."
+          },
+          {
+            "policy_ref": "P7",
+            "title": "Policy Exceptions",
+            "text": "P7 Policy Exceptions\n\nAny policy exception, unclear business purpose, missing trip approval, or conflicting receipt information must be routed to Manual Review rather than forced approval."
+          }
+        ]
+      },
+      {
+        "tool": "agent_tool_plan",
+        "result": {
+          "selected_tools": [
+            "receipt_completeness_check",
+            "limit_checker",
+            "duplicate_detector",
+            "approval_threshold_check",
+            "travel_category_receipt_review"
+          ]
+        }
+      },
+      {
+        "tool": "receipt_completeness_check",
+        "result": {
+          "missing_documents": [],
+          "mismatches": [],
+          "passed": true,
+          "policy_refs": [
+            "P2"
+          ]
+        }
+      },
+      {
+        "tool": "limit_checker",
+        "result": {
+          "approved_before_review": 8600.0,
+          "deductions": [],
+          "rejected_items": [],
+          "policy_refs": [
+            "P3"
+          ]
+        }
+      },
+      {
+        "tool": "duplicate_detector",
+        "result": {
+          "exact_matches": [],
+          "possible_matches": [],
+          "passed": true,
+          "policy_refs": [
+            "P5"
+          ]
+        }
+      },
+      {
+        "tool": "approval_threshold_check",
+        "result": {
+          "approver": "Manager",
+          "manual_review": false,
+          "policy_ref": "P6"
+        }
+      },
+      {
+        "tool": "decision_synthesis",
+        "result": {
+          "decision": "Approve",
+          "approved_amount": 8600.0,
+          "reason_codes": [
+            "WITHIN_POLICY"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "claim_id": "CLM-1002",
+    "decision": "Partially Approve",
+    "claimed_amount": 11200.0,
+    "approved_amount": 8500.0,
+    "deducted_amount": 2700.0,
+    "rejected_amount": 0.0,
+    "missing_documents": [],
+    "policy_references": [
+      "P1",
+      "P2",
+      "P3",
+      "P5",
+      "P6",
+      "P7"
+    ],
+    "reason_codes": [
+      "POLICY_LIMIT_DEDUCTION"
+    ],
+    "confidence": 0.92,
+    "explanation": "Claim is eligible with policy deductions of INR 2700.00; approve INR 8500.00.",
+    "approver": "Manager",
+    "audit_trail": [
+      {
+        "tool": "policy_lookup",
+        "result": [
+          {
+            "policy_ref": "P1",
+            "title": "Eligible Business Travel",
+            "text": "P1 Eligible Business Travel\n\nEmployees may claim reasonable expenses for approved business travel. The business purpose, trip dates, destination, and attendee or client context must be included."
+          },
+          {
+            "policy_ref": "P2",
+            "title": "Receipts",
+            "text": "P2 Receipts\n\nReceipts are required for airfare, hotel, taxi or rideshare, meals above INR 500, and any individual expense above INR 1,000. A claim with missing required receipts must be routed to Manual Review unless the amount is below the receipt threshold."
+          },
+          {
+            "policy_ref": "P3",
+            "title": "Category Limits",
+            "text": "P3 Category Limits\n\nMeals are reimbursed up to INR 1,500 per day. Hotel is reimbursed up to INR 7,000 per night for domestic travel. Taxi or rideshare is reimbursed up to INR 2,000 per trip day. Airfare must be economy class unless pre-approved."
+          },
+          {
+            "policy_ref": "P5",
+            "title": "Duplicate Claims",
+            "text": "P5 Duplicate Claims\n\nDuplicate receipts or claims previously reimbursed must be rejected. Similar claims with overlapping dates, vendors, and amounts should be routed to Manual Review if the match is not exact."
+          },
+          {
+            "policy_ref": "P6",
+            "title": "Approval Matrix",
+            "text": "P6 Approval Matrix\n\nClaims up to INR 25,000 require manager approval. Claims above INR 25,000 and up to INR 75,000 require director approval. Claims above INR 75,000 require CFO approval and should be routed to Manual Review in this prototype."
+          },
+          {
+            "policy_ref": "P7",
+            "title": "Policy Exceptions",
+            "text": "P7 Policy Exceptions\n\nAny policy exception, unclear business purpose, missing trip approval, or conflicting receipt information must be routed to Manual Review rather than forced approval."
+          }
+        ]
+      },
+      {
+        "tool": "agent_tool_plan",
+        "result": {
+          "selected_tools": [
+            "receipt_completeness_check",
+            "limit_checker",
+            "duplicate_detector",
+            "approval_threshold_check",
+            "travel_category_receipt_review"
+          ]
+        }
+      },
+      {
+        "tool": "receipt_completeness_check",
+        "result": {
+          "missing_documents": [],
+          "mismatches": [],
+          "passed": true,
+          "policy_refs": [
+            "P2"
+          ]
+        }
+      },
+      {
+        "tool": "limit_checker",
+        "result": {
+          "approved_before_review": 8500.0,
+          "deductions": [
+            {
+              "item_id": "I-1",
+              "category": "hotel",
+              "claimed": 9000.0,
+              "approved": 7000.0,
+              "deducted": 2000.0,
+              "reason": "Exceeds category limit of INR 7000",
+              "policy_ref": "P3"
+            },
+            {
+              "item_id": "I-2",
+              "category": "meal",
+              "claimed": 2200.0,
+              "approved": 1500.0,
+              "deducted": 700.0,
+              "reason": "Exceeds category limit of INR 1500",
+              "policy_ref": "P3"
+            }
+          ],
+          "rejected_items": [],
+          "policy_refs": [
+            "P3"
+          ]
+        }
+      },
+      {
+        "tool": "duplicate_detector",
+        "result": {
+          "exact_matches": [],
+          "possible_matches": [],
+          "passed": true,
+          "policy_refs": [
+            "P5"
+          ]
+        }
+      },
+      {
+        "tool": "approval_threshold_check",
+        "result": {
+          "approver": "Manager",
+          "manual_review": false,
+          "policy_ref": "P6"
+        }
+      },
+      {
+        "tool": "decision_synthesis",
+        "result": {
+          "decision": "Partially Approve",
+          "approved_amount": 8500.0,
+          "reason_codes": [
+            "POLICY_LIMIT_DEDUCTION"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "claim_id": "CLM-1003",
+    "decision": "Reject",
+    "claimed_amount": 5300.0,
+    "approved_amount": 0.0,
+    "deducted_amount": 0.0,
+    "rejected_amount": 5300.0,
+    "missing_documents": [],
+    "policy_references": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7"
+    ],
+    "reason_codes": [
+      "NON_REIMBURSABLE_ONLY"
+    ],
+    "confidence": 0.9,
+    "explanation": "Claim should be rejected for INR 5300.00; reasons: NON_REIMBURSABLE_ONLY.",
+    "approver": "Manager",
+    "audit_trail": [
+      {
+        "tool": "policy_lookup",
+        "result": [
+          {
+            "policy_ref": "P1",
+            "title": "Eligible Business Travel",
+            "text": "P1 Eligible Business Travel\n\nEmployees may claim reasonable expenses for approved business travel. The business purpose, trip dates, destination, and attendee or client context must be included."
+          },
+          {
+            "policy_ref": "P2",
+            "title": "Receipts",
+            "text": "P2 Receipts\n\nReceipts are required for airfare, hotel, taxi or rideshare, meals above INR 500, and any individual expense above INR 1,000. A claim with missing required receipts must be routed to Manual Review unless the amount is below the receipt threshold."
+          },
+          {
+            "policy_ref": "P3",
+            "title": "Category Limits",
+            "text": "P3 Category Limits\n\nMeals are reimbursed up to INR 1,500 per day. Hotel is reimbursed up to INR 7,000 per night for domestic travel. Taxi or rideshare is reimbursed up to INR 2,000 per trip day. Airfare must be economy class unless pre-approved."
+          },
+          {
+            "policy_ref": "P4",
+            "title": "Non-Reimbursable Expenses",
+            "text": "P4 Non-Reimbursable Expenses\n\nAlcohol, personal entertainment, minibar charges, family travel, fines, penalties, and personal shopping are not reimbursable."
+          },
+          {
+            "policy_ref": "P5",
+            "title": "Duplicate Claims",
+            "text": "P5 Duplicate Claims\n\nDuplicate receipts or claims previously reimbursed must be rejected. Similar claims with overlapping dates, vendors, and amounts should be routed to Manual Review if the match is not exact."
+          },
+          {
+            "policy_ref": "P6",
+            "title": "Approval Matrix",
+            "text": "P6 Approval Matrix\n\nClaims up to INR 25,000 require manager approval. Claims above INR 25,000 and up to INR 75,000 require director approval. Claims above INR 75,000 require CFO approval and should be routed to Manual Review in this prototype."
+          },
+          {
+            "policy_ref": "P7",
+            "title": "Policy Exceptions",
+            "text": "P7 Policy Exceptions\n\nAny policy exception, unclear business purpose, missing trip approval, or conflicting receipt information must be routed to Manual Review rather than forced approval."
+          }
+        ]
+      },
+      {
+        "tool": "agent_tool_plan",
+        "result": {
+          "selected_tools": [
+            "receipt_completeness_check",
+            "limit_checker",
+            "duplicate_detector",
+            "approval_threshold_check"
+          ]
+        }
+      },
+      {
+        "tool": "receipt_completeness_check",
+        "result": {
+          "missing_documents": [],
+          "mismatches": [],
+          "passed": true,
+          "policy_refs": [
+            "P2"
+          ]
+        }
+      },
+      {
+        "tool": "limit_checker",
+        "result": {
+          "approved_before_review": 0.0,
+          "deductions": [],
+          "rejected_items": [
+            {
+              "item_id": "I-1",
+              "category": "entertainment",
+              "amount": 3500.0,
+              "reason": "Non-reimbursable category",
+              "policy_ref": "P4"
+            },
+            {
+              "item_id": "I-2",
+              "category": "alcohol",
+              "amount": 1800.0,
+              "reason": "Non-reimbursable category",
+              "policy_ref": "P4"
+            }
+          ],
+          "policy_refs": [
+            "P4"
+          ]
+        }
+      },
+      {
+        "tool": "duplicate_detector",
+        "result": {
+          "exact_matches": [],
+          "possible_matches": [],
+          "passed": true,
+          "policy_refs": [
+            "P5"
+          ]
+        }
+      },
+      {
+        "tool": "approval_threshold_check",
+        "result": {
+          "approver": "Manager",
+          "manual_review": false,
+          "policy_ref": "P6"
+        }
+      },
+      {
+        "tool": "decision_synthesis",
+        "result": {
+          "decision": "Reject",
+          "approved_amount": 0.0,
+          "reason_codes": [
+            "NON_REIMBURSABLE_ONLY"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "claim_id": "CLM-1004",
+    "decision": "Manual Review",
+    "claimed_amount": 26300.0,
+    "approved_amount": 25500.0,
+    "deducted_amount": 800.0,
+    "rejected_amount": 0.0,
+    "missing_documents": [
+      {
+        "item_id": "I-2",
+        "category": "hotel",
+        "amount": 7800.0,
+        "reason": "Receipt required above INR 1000 or for travel category",
+        "policy_ref": "P2"
+      }
+    ],
+    "policy_references": [
+      "P1",
+      "P2",
+      "P3",
+      "P5",
+      "P6",
+      "P7"
+    ],
+    "reason_codes": [
+      "REQUIRES_HUMAN_REVIEW",
+      "MISSING_REQUIRED_RECEIPTS",
+      "TRIP_NOT_PRE_APPROVED"
+    ],
+    "confidence": 0.38,
+    "explanation": "Claim needs manual review before reimbursement; reasons: REQUIRES_HUMAN_REVIEW, MISSING_REQUIRED_RECEIPTS, TRIP_NOT_PRE_APPROVED.",
+    "approver": "Director",
+    "audit_trail": [
+      {
+        "tool": "policy_lookup",
+        "result": [
+          {
+            "policy_ref": "P1",
+            "title": "Eligible Business Travel",
+            "text": "P1 Eligible Business Travel\n\nEmployees may claim reasonable expenses for approved business travel. The business purpose, trip dates, destination, and attendee or client context must be included."
+          },
+          {
+            "policy_ref": "P2",
+            "title": "Receipts",
+            "text": "P2 Receipts\n\nReceipts are required for airfare, hotel, taxi or rideshare, meals above INR 500, and any individual expense above INR 1,000. A claim with missing required receipts must be routed to Manual Review unless the amount is below the receipt threshold."
+          },
+          {
+            "policy_ref": "P3",
+            "title": "Category Limits",
+            "text": "P3 Category Limits\n\nMeals are reimbursed up to INR 1,500 per day. Hotel is reimbursed up to INR 7,000 per night for domestic travel. Taxi or rideshare is reimbursed up to INR 2,000 per trip day. Airfare must be economy class unless pre-approved."
+          },
+          {
+            "policy_ref": "P5",
+            "title": "Duplicate Claims",
+            "text": "P5 Duplicate Claims\n\nDuplicate receipts or claims previously reimbursed must be rejected. Similar claims with overlapping dates, vendors, and amounts should be routed to Manual Review if the match is not exact."
+          },
+          {
+            "policy_ref": "P6",
+            "title": "Approval Matrix",
+            "text": "P6 Approval Matrix\n\nClaims up to INR 25,000 require manager approval. Claims above INR 25,000 and up to INR 75,000 require director approval. Claims above INR 75,000 require CFO approval and should be routed to Manual Review in this prototype."
+          },
+          {
+            "policy_ref": "P7",
+            "title": "Policy Exceptions",
+            "text": "P7 Policy Exceptions\n\nAny policy exception, unclear business purpose, missing trip approval, or conflicting receipt information must be routed to Manual Review rather than forced approval."
+          }
+        ]
+      },
+      {
+        "tool": "agent_tool_plan",
+        "result": {
+          "selected_tools": [
+            "receipt_completeness_check",
+            "limit_checker",
+            "duplicate_detector",
+            "approval_threshold_check",
+            "policy_exception_review",
+            "travel_category_receipt_review"
+          ]
+        }
+      },
+      {
+        "tool": "receipt_completeness_check",
+        "result": {
+          "missing_documents": [
+            {
+              "item_id": "I-2",
+              "category": "hotel",
+              "amount": 7800.0,
+              "reason": "Receipt required above INR 1000 or for travel category",
+              "policy_ref": "P2"
+            }
+          ],
+          "mismatches": [],
+          "passed": false,
+          "policy_refs": [
+            "P2"
+          ]
+        }
+      },
+      {
+        "tool": "limit_checker",
+        "result": {
+          "approved_before_review": 25500.0,
+          "deductions": [
+            {
+              "item_id": "I-2",
+              "category": "hotel",
+              "claimed": 7800.0,
+              "approved": 7000.0,
+              "deducted": 800.0,
+              "reason": "Exceeds category limit of INR 7000",
+              "policy_ref": "P3"
+            }
+          ],
+          "rejected_items": [],
+          "policy_refs": [
+            "P3"
+          ]
+        }
+      },
+      {
+        "tool": "duplicate_detector",
+        "result": {
+          "exact_matches": [],
+          "possible_matches": [],
+          "passed": true,
+          "policy_refs": [
+            "P5"
+          ]
+        }
+      },
+      {
+        "tool": "approval_threshold_check",
+        "result": {
+          "approver": "Director",
+          "manual_review": false,
+          "policy_ref": "P6"
+        }
+      },
+      {
+        "tool": "decision_synthesis",
+        "result": {
+          "decision": "Manual Review",
+          "approved_amount": 25500.0,
+          "reason_codes": [
+            "REQUIRES_HUMAN_REVIEW",
+            "MISSING_REQUIRED_RECEIPTS",
+            "TRIP_NOT_PRE_APPROVED"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "claim_id": "CLM-1005",
+    "decision": "Reject",
+    "claimed_amount": 1800.0,
+    "approved_amount": 0.0,
+    "deducted_amount": 0.0,
+    "rejected_amount": 1800.0,
+    "missing_documents": [],
+    "policy_references": [
+      "P1",
+      "P2",
+      "P3",
+      "P5",
+      "P6",
+      "P7"
+    ],
+    "reason_codes": [
+      "DUPLICATE_CLAIM"
+    ],
+    "confidence": 0.96,
+    "explanation": "Claim should be rejected for INR 1800.00; reasons: DUPLICATE_CLAIM.",
+    "approver": "Manager",
+    "audit_trail": [
+      {
+        "tool": "policy_lookup",
+        "result": [
+          {
+            "policy_ref": "P1",
+            "title": "Eligible Business Travel",
+            "text": "P1 Eligible Business Travel\n\nEmployees may claim reasonable expenses for approved business travel. The business purpose, trip dates, destination, and attendee or client context must be included."
+          },
+          {
+            "policy_ref": "P2",
+            "title": "Receipts",
+            "text": "P2 Receipts\n\nReceipts are required for airfare, hotel, taxi or rideshare, meals above INR 500, and any individual expense above INR 1,000. A claim with missing required receipts must be routed to Manual Review unless the amount is below the receipt threshold."
+          },
+          {
+            "policy_ref": "P3",
+            "title": "Category Limits",
+            "text": "P3 Category Limits\n\nMeals are reimbursed up to INR 1,500 per day. Hotel is reimbursed up to INR 7,000 per night for domestic travel. Taxi or rideshare is reimbursed up to INR 2,000 per trip day. Airfare must be economy class unless pre-approved."
+          },
+          {
+            "policy_ref": "P5",
+            "title": "Duplicate Claims",
+            "text": "P5 Duplicate Claims\n\nDuplicate receipts or claims previously reimbursed must be rejected. Similar claims with overlapping dates, vendors, and amounts should be routed to Manual Review if the match is not exact."
+          },
+          {
+            "policy_ref": "P6",
+            "title": "Approval Matrix",
+            "text": "P6 Approval Matrix\n\nClaims up to INR 25,000 require manager approval. Claims above INR 25,000 and up to INR 75,000 require director approval. Claims above INR 75,000 require CFO approval and should be routed to Manual Review in this prototype."
+          },
+          {
+            "policy_ref": "P7",
+            "title": "Policy Exceptions",
+            "text": "P7 Policy Exceptions\n\nAny policy exception, unclear business purpose, missing trip approval, or conflicting receipt information must be routed to Manual Review rather than forced approval."
+          }
+        ]
+      },
+      {
+        "tool": "agent_tool_plan",
+        "result": {
+          "selected_tools": [
+            "receipt_completeness_check",
+            "limit_checker",
+            "duplicate_detector",
+            "approval_threshold_check",
+            "travel_category_receipt_review"
+          ]
+        }
+      },
+      {
+        "tool": "receipt_completeness_check",
+        "result": {
+          "missing_documents": [],
+          "mismatches": [],
+          "passed": true,
+          "policy_refs": [
+            "P2"
+          ]
+        }
+      },
+      {
+        "tool": "limit_checker",
+        "result": {
+          "approved_before_review": 1800.0,
+          "deductions": [],
+          "rejected_items": [],
+          "policy_refs": [
+            "P3"
+          ]
+        }
+      },
+      {
+        "tool": "duplicate_detector",
+        "result": {
+          "exact_matches": [
+            {
+              "item_id": "I-1",
+              "matched_claim_id": "OLD-9001",
+              "receipt_id": "RCT-TAXI-778",
+              "policy_ref": "P5"
+            }
+          ],
+          "possible_matches": [],
+          "passed": false,
+          "policy_refs": [
+            "P5"
+          ]
+        }
+      },
+      {
+        "tool": "approval_threshold_check",
+        "result": {
+          "approver": "Manager",
+          "manual_review": false,
+          "policy_ref": "P6"
+        }
+      },
+      {
+        "tool": "decision_synthesis",
+        "result": {
+          "decision": "Reject",
+          "approved_amount": 0.0,
+          "reason_codes": [
+            "DUPLICATE_CLAIM"
+          ]
+        }
+      }
+    ]
+  }
+]

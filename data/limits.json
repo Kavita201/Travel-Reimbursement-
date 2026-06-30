@@ -1,0 +1,18 @@
+{
+  "currency": "INR",
+  "receipt_required_above": 1000,
+  "meal_receipt_required_above": 500,
+  "category_limits": {
+    "meal": { "limit": 1500, "basis": "per_day", "policy_ref": "P3" },
+    "hotel": { "limit": 7000, "basis": "per_night", "policy_ref": "P3" },
+    "taxi": { "limit": 2000, "basis": "per_trip_day", "policy_ref": "P3" },
+    "airfare": { "limit": null, "basis": "economy_required", "policy_ref": "P3" }
+  },
+  "non_reimbursable_categories": ["alcohol", "entertainment", "minibar", "family_travel", "fine", "personal_shopping"],
+  "approval_matrix": [
+    { "max_amount": 25000, "approver": "Manager", "manual_review": false, "policy_ref": "P6" },
+    { "max_amount": 75000, "approver": "Director", "manual_review": false, "policy_ref": "P6" },
+    { "max_amount": null, "approver": "CFO", "manual_review": true, "policy_ref": "P6" }
+  ]
+}
+

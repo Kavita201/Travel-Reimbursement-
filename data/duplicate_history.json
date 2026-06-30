@@ -1,0 +1,12 @@
+[
+  {
+    "claim_id": "OLD-9001",
+    "employee_id": "E-102",
+    "vendor": "CityCab",
+    "date": "2026-06-10",
+    "amount": 1800,
+    "category": "taxi",
+    "receipt_id": "RCT-TAXI-778"
+  }
+]
+

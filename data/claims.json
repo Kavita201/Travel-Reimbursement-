@@ -1,0 +1,72 @@
+[
+  {
+    "claim_id": "CLM-1001",
+    "employee_id": "E-101",
+    "employee_name": "Ananya Rao",
+    "business_purpose": "Client implementation workshop",
+    "trip_approved": true,
+    "destination": "Bengaluru",
+    "start_date": "2026-06-03",
+    "end_date": "2026-06-05",
+    "items": [
+      { "item_id": "I-1", "category": "hotel", "vendor": "Metro Stay", "date": "2026-06-03", "amount": 6500, "receipt_attached": true, "receipt_id": "RCT-HOTEL-101", "notes": "One night" },
+      { "item_id": "I-2", "category": "meal", "vendor": "South Cafe", "date": "2026-06-04", "amount": 1200, "receipt_attached": true, "receipt_id": "RCT-MEAL-101", "notes": "Dinner" },
+      { "item_id": "I-3", "category": "taxi", "vendor": "QuickRide", "date": "2026-06-04", "amount": 900, "receipt_attached": true, "receipt_id": "RCT-TAXI-101", "notes": "Local commute" }
+    ]
+  },
+  {
+    "claim_id": "CLM-1002",
+    "employee_id": "E-102",
+    "employee_name": "Rahul Mehta",
+    "business_purpose": "Partner sales meeting",
+    "trip_approved": true,
+    "destination": "Mumbai",
+    "start_date": "2026-06-10",
+    "end_date": "2026-06-11",
+    "items": [
+      { "item_id": "I-1", "category": "hotel", "vendor": "Sea View Hotel", "date": "2026-06-10", "amount": 9000, "receipt_attached": true, "receipt_id": "RCT-HOTEL-202", "notes": "One night" },
+      { "item_id": "I-2", "category": "meal", "vendor": "Harbor Grill", "date": "2026-06-10", "amount": 2200, "receipt_attached": true, "receipt_id": "RCT-MEAL-202", "notes": "Client dinner, no alcohol" }
+    ]
+  },
+  {
+    "claim_id": "CLM-1003",
+    "employee_id": "E-103",
+    "employee_name": "Meera Iyer",
+    "business_purpose": "Conference booth support",
+    "trip_approved": true,
+    "destination": "Delhi",
+    "start_date": "2026-06-12",
+    "end_date": "2026-06-13",
+    "items": [
+      { "item_id": "I-1", "category": "entertainment", "vendor": "Arcade Zone", "date": "2026-06-12", "amount": 3500, "receipt_attached": true, "receipt_id": "RCT-ENT-303", "notes": "Team outing after conference" },
+      { "item_id": "I-2", "category": "alcohol", "vendor": "Hotel Bar", "date": "2026-06-12", "amount": 1800, "receipt_attached": true, "receipt_id": "RCT-BAR-303", "notes": "Drinks" }
+    ]
+  },
+  {
+    "claim_id": "CLM-1004",
+    "employee_id": "E-104",
+    "employee_name": "Kabir Sen",
+    "business_purpose": "Emergency customer escalation",
+    "trip_approved": false,
+    "destination": "Hyderabad",
+    "start_date": "2026-06-18",
+    "end_date": "2026-06-20",
+    "items": [
+      { "item_id": "I-1", "category": "airfare", "vendor": "Indigo", "date": "2026-06-18", "amount": 18500, "receipt_attached": true, "receipt_id": "RCT-AIR-404", "notes": "Economy fare" },
+      { "item_id": "I-2", "category": "hotel", "vendor": "Business Inn", "date": "2026-06-18", "amount": 7800, "receipt_attached": false, "receipt_id": null, "notes": "Receipt misplaced" }
+    ]
+  },
+  {
+    "claim_id": "CLM-1005",
+    "employee_id": "E-102",
+    "employee_name": "Rahul Mehta",
+    "business_purpose": "Partner sales meeting",
+    "trip_approved": true,
+    "destination": "Mumbai",
+    "start_date": "2026-06-10",
+    "end_date": "2026-06-10",
+    "items": [
+      { "item_id": "I-1", "category": "taxi", "vendor": "CityCab", "date": "2026-06-10", "amount": 1800, "receipt_attached": true, "receipt_id": "RCT-TAXI-778", "notes": "Airport transfer" }
+    ]
+  }
+]
